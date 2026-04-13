@@ -1,0 +1,11 @@
+# SSRF Scanner - Python Dependencies
+# Install with: pip install -r requirements.txt
+
+# HTTP requests library (core scanning engine)
+requests>=2.31.0
+
+# Colored terminal output
+colorama>=0.4.6
+
+# Progress bar display
+tqdm>=4.66.0

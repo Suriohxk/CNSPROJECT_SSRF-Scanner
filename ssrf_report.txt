@@ -1,0 +1,52 @@
+SSRF SCAN REPORT  (v2.0.0)
+Generated : 2026-04-13 19:23:23
+=================================================================
+
+[CONFIRMED]  http://127.0.0.1
+  Category   : Classic
+  Score      : 6 pts
+  Signals    : HTTP 200 with real content | Size anomaly: 696B vs 253B baseline
+  HTTP       : 200  Size: 696B  Time: 2.08s
+  Fingerprint: be1a3c7293
+-----------------------------------------------------------------
+[LIKELY]  http://attacker.com@127.0.0.1
+  Category   : Bypass-@
+  Score      : 6 pts
+  Signals    : HTTP 200 with real content | Size anomaly: 696B vs 253B baseline
+  HTTP       : 200  Size: 696B  Time: 2.09s
+  Fingerprint: be1a3c7293
+  Duplicate  : same response as 'http://127.0.0.1'
+-----------------------------------------------------------------
+[LIKELY]  http://127.0.0.1#attacker.com
+  Category   : Bypass-#
+  Score      : 6 pts
+  Signals    : HTTP 200 with real content | Size anomaly: 696B vs 253B baseline
+  HTTP       : 200  Size: 696B  Time: 2.08s
+  Fingerprint: be1a3c7293
+  Duplicate  : same response as 'http://127.0.0.1'
+-----------------------------------------------------------------
+[LIKELY]  https://webhook.site/9f1e42bb-6744-4f59-930f-c66c06eb076c
+  Category   : Blind-OOB
+  Score      : 4 pts
+  Signals    : HTTP 200 with real content
+  HTTP       : 200  Size: 156B  Time: 2.71s
+  Fingerprint: 61d038b73f
+-----------------------------------------------------------------
+[LIKELY]  https://dxytljgftlzveoydfgvbn7k2kow7uoq1q.oast.fun
+  Category   : Blind-OOB1
+  Score      : 4 pts
+  Signals    : HTTP 200 with real content
+  HTTP       : 200  Size: 72B  Time: 2.67s
+  Fingerprint: bc2d8ce9c1
+-----------------------------------------------------------------
+
+=================================================================
+SCAN SUMMARY
+=================================================================
+Target     : http://localhost:5000/fetch
+Parameter  : url
+Tested     : 10
+CONFIRMED  : 1
+LIKELY     : 4
+INFO       : 0
+Duration   : 35.53s
